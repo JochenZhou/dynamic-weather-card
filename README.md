@@ -16,21 +16,21 @@
 
 ### HACS 安装（推荐）
 
-1. 确保你已经安装了 [HACS](https://hacs.xyz/)。
-2. 进入 HACS -> Frontend。
-3. 点击右上角的三个点 -> **Custom repositories**。
-4. 输入本项目的 GitHub 仓库地址（例如 `https://github.com/JochenZhou/ios-weather-card`），类别选择 **Lovelace**。
-5. 点击 **ADD**，然后在列表中找到 "动态天气卡片" 并点击 **Download**。
-6. 刷新浏览器。
+1. 确保你已经安装了 [HACS](https://hacs.xyz/)
+2. 进入 HACS -> Frontend
+3. 点击右上角的三个点 -> **Custom repositories**
+4. 输入本项目的 GitHub 仓库地址（例如 `https://github.com/JochenZhou/dynamic-weather-card`），类别选择 **Lovelace**
+5. 点击 **ADD**，然后在列表中找到 "动态天气卡片" 并点击 **Download**
+6. 刷新浏览器
 
 ### 手动安装
 
 1. 下载本项目的所有文件。
-2. 将 `ios-weather-card` 文件夹上传到你的 Home Assistant 配置目录下的 `www` 文件夹中（即 `/config/www/ios-weather-card`）。
+2. 将 `dynamic-weather-card` 文件夹上传到你的 Home Assistant 配置目录下的 `www` 文件夹中（即 `/config/www/dynamic-weather-card`）。
 3. 在 Home Assistant 中添加资源引用：
    - 进入 **配置** -> **仪表盘** -> **资源**。
    - 点击 **添加资源**。
-   - URL 输入：`/local/ios-weather-card/ios-weather-card.js`
+   - URL 输入：`/local/dynamic-weather-card/dynamic-weather-card.js`
    - 资源类型选择：`JavaScript Module`。
 4. 刷新浏览器。
 
@@ -41,7 +41,7 @@
 ### YAML 配置示例
 
 ```yaml
-type: custom:ios-weather-card
+type: custom:dynamic-weather-card
 entity: weather.home  # 必填，天气实体
 show_current: true    # 可选，是否显示当前天气，默认 true
 show_forecast: true   # 可选，是否显示预报，默认 true
@@ -52,11 +52,11 @@ secondary_info_attribute: forecast_hourly
 
 ## 📂 文件结构
 
-- `ios-weather-card.js`: 核心逻辑代码。
-- `ios-weather-style.js`: 样式文件。
-- `ios-weather-const.js`: 常量定义、天气映射配置。
-- `ios-weather-editor.js`: 可视化编辑器代码。
-- `ios-weather-icons.js`: 图标映射文件。
+- `dynamic-weather-card.js`: 核心逻辑代码。
+- `dynamic-weather-style.js`: 样式文件。
+- `dynamic-weather-const.js`: 常量定义、天气映射配置。
+- `dynamic-weather-editor.js`: 可视化编辑器代码。
+- `dynamic-weather-icons.js`: 图标映射文件。
 - `weatherIcons.js`: 内置 SVG 天气图标数据。
 
 ## 📝 注意事项
