@@ -17,7 +17,7 @@ class DynamicWeatherCard extends HTMLElement {
 
     static getConfigElement() { return document.createElement("dynamic-weather-card-editor"); }
     static getStubConfig(hass, entities, entitiesFallback) {
-        let defaultEntity = "weather.home";
+        let defaultEntity = "weather.tian_qi";
 
         // 尝试?HA 传入的实体列表中，寻找第一个以 weather. 开头的实体
         if (entities && entities.length) {
