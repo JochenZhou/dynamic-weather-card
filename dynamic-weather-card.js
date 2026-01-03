@@ -4,7 +4,7 @@ import { styles } from './dynamic-weather-style.js';
 import { weatherIcons } from './weatherIcons.js';
 import './dynamic-weather-editor.js';
 
-console.info("%c 动态天气卡片 %c v1.1 ", "color: white; background: #007aff; font-weight: 700;", "color: #007aff; background: white; font-weight: 700;");
+console.info("%c 动态天气卡片 %c v1.2 ", "color: white; background: #007aff; font-weight: 700;", "color: #007aff; background: white; font-weight: 700;");
 
 class DynamicWeatherCard extends HTMLElement {
     constructor() {
@@ -113,13 +113,42 @@ class DynamicWeatherCard extends HTMLElement {
         this._requestRender();
 
         try {
-            let data = await this._callService(hass, entityId, type);
-            if (!data.length && type === 'daily') {
+            // 优先从实体属性中读取预报数据（彩云天气等集成会直接在属性中提供）
+            const stateObj = hass.states[entityId];
+            let data = [];
 
-                data = await this._callService(hass, entityId, 'hourly');
+            if (stateObj && stateObj.attributes) {
+                const attrs = stateObj.attributes;
+                // 尝试从属性中获取预报数据
+                if (type === 'daily' && attrs.daily_forecast && Array.isArray(attrs.daily_forecast) && attrs.daily_forecast.length > 0) {
+                    data = attrs.daily_forecast;
+                    console.info("[Dynamic Weather] 从实体属性 daily_forecast 获取预报数据");
+                } else if (type === 'hourly' && attrs.hourly_forecast && Array.isArray(attrs.hourly_forecast) && attrs.hourly_forecast.length > 0) {
+                    data = attrs.hourly_forecast;
+                    console.info("[Dynamic Weather] 从实体属性 hourly_forecast 获取预报数据");
+                } else if (attrs.forecast && Array.isArray(attrs.forecast) && attrs.forecast.length > 0) {
+                    // 兼容标准 HA 天气实体的 forecast 属性
+                    data = attrs.forecast;
+                    console.info("[Dynamic Weather] 从实体属性 forecast 获取预报数据");
+                }
             }
 
+            // 如果属性中没有数据，回退到服务调用方式
+            if (!data.length) {
+                console.info("[Dynamic Weather] 属性中无预报数据，尝试调用 get_forecasts 服务");
+                data = await this._callService(hass, entityId, type);
+            }
 
+            // 如果 daily 类型没有数据，尝试 hourly
+            if (!data.length && type === 'daily') {
+                // 先尝试 hourly_forecast 属性
+                if (stateObj && stateObj.attributes && stateObj.attributes.hourly_forecast && Array.isArray(stateObj.attributes.hourly_forecast)) {
+                    data = stateObj.attributes.hourly_forecast;
+                    console.info("[Dynamic Weather] Daily 无数据，从 hourly_forecast 属性获取");
+                } else {
+                    data = await this._callService(hass, entityId, 'hourly');
+                }
+            }
 
             if (data.length) {
                 this._forecastData = data;
